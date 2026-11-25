@@ -39,3 +39,13 @@ class ProductsCursorResponse(BaseModel):
     Products: list[ProductResponse]
     next_cursor: int | None
     limit: int
+
+class EmployeeResponse(BaseModel):
+    id : int
+    name : str
+    department : str
+    salary : int 
+
+class EmployeesResponse(BaseModel):
+    employees : list[EmployeeResponse]
+    total_employees : int 

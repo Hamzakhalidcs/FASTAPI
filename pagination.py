@@ -154,6 +154,25 @@ def get_product_cursor(
             "next_cursor" : next_cursor,
             "limit" : limit
         }
+    
+
+response_data  = {
+    "employees" : [
+        {
+            "id" : 1 ,
+            "name" : "Hamza",
+            "department" : "Engineering",
+            "salary" : 80000
+        },
+        {
+            "id" : 2, 
+            "name" : "Ali",
+            "department" : "Data Analytics",
+            "salary" : 75000
+        }
+    ],
+    "total_employees" : 2
+}
 
 """
 A few things to understand:
