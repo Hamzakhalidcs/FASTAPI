@@ -155,24 +155,32 @@ def get_product_cursor(
             "limit" : limit
         }
     
+@app.get('/employees_data', response_model=EmployeesResponse)
+def get_employees():
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT * FROM employees
+                """
+            )
 
-response_data  = {
-    "employees" : [
+            employees = cur.fetchall()
+        
+    return {
+    "employees": [
         {
-            "id" : 1 ,
-            "name" : "Hamza",
-            "department" : "Engineering",
-            "salary" : 80000
-        },
-        {
-            "id" : 2, 
-            "name" : "Ali",
-            "department" : "Data Analytics",
-            "salary" : 75000
+            "id": row[0],
+            "name": row[1],
+            "department": row[2],
+            "salary": row[3]
         }
+        for row in employees
     ],
-    "total_employees" : 2
+    "total_employees": len(employees)
 }
+    
+
 
 """
 A few things to understand:
