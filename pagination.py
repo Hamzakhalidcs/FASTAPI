@@ -181,6 +181,30 @@ def get_employees():
 }
     
 
+@app.post("/employees", response_model=EmployeeResponse)
+def create_employee(employee : EmployeeCreate):
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                   INSERT INTO employees(name, department, salary)
+                   VALUES (%s, %s, %s)
+                   RETURNING id, name, department, salary 
+                """,
+                (employee.name, employee.department, employee.salary)
+            )
+
+            new_employee = cur.fetchone()
+
+        conn.commit()
+
+    return {
+        "id" : new_employee[0],
+        "name" : new_employee[1],
+        "department" : new_employee[2],
+        "salary" : new_employee[3]
+    }
+        
 
 """
 A few things to understand:

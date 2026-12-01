@@ -49,3 +49,8 @@ class EmployeeResponse(BaseModel):
 class EmployeesResponse(BaseModel):
     employees : list[EmployeeResponse]
     total_employees : int 
+
+class EmployeeCreate(BaseModel):
+    name : str
+    department : str
+    salary : int
