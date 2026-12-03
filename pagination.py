@@ -205,6 +205,36 @@ def create_employee(employee : EmployeeCreate):
         "salary" : new_employee[3]
     }
         
+@app.put("/employees/{employee_id}", response_model = EmployeeResponse)
+def update_employee(employee_id:int, employee : Employeeupdate):
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                UPDATE employees
+                SET name = %s, department = %s, salary = %s
+                WHERE id = %s 
+                RETURNING id, name, department, salary
+                """,
+                (employee.name, employee.department, employee.salary, employee_id)
+            )
+
+            update_employee = cur.fetchone()
+
+            if update_employee is None:
+                raise HTTPException(
+                    status_code=404, 
+                    detail=f"Employee with ID {employee_id} not found !"
+                )
+
+        conn.commit()
+    return {
+        "id" : update_employee[0],
+        "name" : update_employee[1],
+        "department" : update_employee[2],
+        "salary" : update_employee[3]
+    }
+
 
 """
 A few things to understand:

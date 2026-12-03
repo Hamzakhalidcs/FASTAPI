@@ -54,3 +54,8 @@ class EmployeeCreate(BaseModel):
     name : str
     department : str
     salary : int
+
+class Employeeupdate(BaseModel):
+    name : str
+    department : str
+    salary : int
