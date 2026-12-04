@@ -9,7 +9,7 @@ AI Engineers build the car around the engine(App, APi, databases, the user Inter
 Pagination is important in Production APIs because returning thousand of records in one response 
 can increase response time, memory usage  and network overhead.
 
-POSTRESQL provides two clauses for pagination.
+POSTGRESQL provides two clauses for pagination.
 LIMIT -- how many records to return. 
 OFFSET -- how many records to skip.
 
@@ -235,6 +235,37 @@ def update_employee(employee_id:int, employee : Employeeupdate):
         "salary" : update_employee[3]
     }
 
+@app.delete("/delete_employees/{employees_id}")
+def delete_employees(employees_id : int):
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                DELETE FROM employees
+                WHERE id = %s
+                RETURNING id, name, department, salary
+                """,
+                (employees_id,),
+            )
+
+            deleted_employee = cur.fetchone()
+
+            if deleted_employee is None:
+                raise HTTPException(
+                    status_code=404, 
+                    detail=f"Employee with ID {employees_id} not found !"
+                )
+            conn.commit()
+
+    return { 
+        "message" : "Employee Deleted Successfully !",
+        "deleted_employe" : {
+            "id" : deleted_employee[0],
+            "name" : deleted_employee[1],
+            "department" : deleted_employee[2],
+            "salary" : deleted_employee[3]
+        }
+    }
 
 """
 A few things to understand:
