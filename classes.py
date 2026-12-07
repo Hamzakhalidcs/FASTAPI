@@ -59,3 +59,8 @@ class Employeeupdate(BaseModel):
     name : str
     department : str
     salary : int
+
+class EmployeePatch(BaseModel):
+    name : str | None = None
+    department : str | None = None
+    salary : str | None = None
