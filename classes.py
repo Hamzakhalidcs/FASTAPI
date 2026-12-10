@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 import psycopg
 
 def get_connection():
@@ -64,3 +64,10 @@ class EmployeePatch(BaseModel):
     name : str | None = None
     department : str | None = None
     salary : str | None = None
+
+    @field_validator("name", "department", "salary")
+    @classmethod
+    def reject_null(cls, value):
+        if value is None:
+            raise ValueError("Field can not be Null")
+        return value
